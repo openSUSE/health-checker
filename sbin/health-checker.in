@@ -29,7 +29,7 @@ fi
 set_btrfs_id()
 {
     BTRFS_ID_DEFAULT=`btrfs subvolume get-default / | awk '{print $2}'`
-    SNAPSHOT_DEFAULT="`btrfs subvolume get-default / | cut -d ' ' -f 9-`"
+    SNAPSHOT_DEFAULT="$(btrfs subvolume get-default / | get_snapshot)"
     BTRFS_ID_CURRENT=`findmnt --output OPTIONS --noheadings / | sed -n -e 's|.*subvolid=\([0-9]\+\).*|\1|p'`
 }
 
